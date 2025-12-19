@@ -15,25 +15,20 @@ namespace FileOps {
  * @throws std::runtime_error если файл не может быть открыт
  */
 std::vector<std::string> readFile(const std::string& filename) {
-    // УЛУЧШЕНИЕ ОБРАБОТКИ ОШИБОК: Проверяем существование файла ДО открытия
-    if (!std::filesystem::exists(filename)) {
-        throw std::runtime_error("File not found: " + filename); // <- ОСНОВНОЕ ИЗМЕНЕНИЕ: Другое сообщение
-    }
-    
+    // ОПТИМИЗАЦИЯ: Используем reserve для ускорения
     std::ifstream file(filename);
     if (!file.is_open()) {
-        throw std::runtime_error("Cannot open file (access denied?): " + filename); // <- Уточнённое сообщение
+        throw std::runtime_error("Cannot open file: " + filename);
     }
     
     std::vector<std::string> lines;
+    lines.reserve(100); // <- ОСНОВНОЕ ИЗМЕНЕНИЕ
+        
     std::string line;
     while (std::getline(file, line)) {
-        lines.push_back(line);
+        lines.push_back(std::move(line)); // <- Небольшая оптимизация через move
     }
     file.close();
-    if (file.bad()) {
-        throw std::runtime_error("Error occurred while reading the file: " + filename); // <- Новая проверка
-    }
     return lines;
 }
 
