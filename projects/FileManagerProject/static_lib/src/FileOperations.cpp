@@ -14,10 +14,13 @@ std::vector<std::string> readFile(const std::string& filename) {
     }
     
     std::vector<std::string> lines;
+    lines.reserve(100);
+
     std::string line;
     
     while (std::getline(file, line)) {
         lines.push_back(line);
+        
     }
     
     file.close();
