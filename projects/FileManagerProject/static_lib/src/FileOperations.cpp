@@ -14,7 +14,7 @@ std::vector<std::string> readFile(const std::string& filename) {
     }
     
     std::vector<std::string> lines;
-    lines.reserve(100);
+    lines.reserve(150);
 
     std::string line;
     
